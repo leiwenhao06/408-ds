@@ -1,0 +1,9 @@
+/build/
+*.o
+*.a
+*.exe
+*.d
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

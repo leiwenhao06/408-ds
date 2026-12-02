@@ -1,0 +1,50 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build-all",
+            "type": "process",
+            "command": "D:/mingw64/bin/mingw32-make.exe",
+            "args": ["all"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "problemMatcher": ["$gcc"],
+            "group": {"kind": "build", "isDefault": true}
+        },
+        {
+            "label": "build-module",
+            "type": "process",
+            "command": "D:/mingw64/bin/mingw32-make.exe",
+            "args": ["demo", "MODULE=${input:module}"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "run-module",
+            "type": "process",
+            "command": "D:/mingw64/bin/mingw32-make.exe",
+            "args": ["run", "MODULE=${input:module}"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "test-module",
+            "type": "process",
+            "command": "D:/mingw64/bin/mingw32-make.exe",
+            "args": ["test", "MODULE=${input:module}"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "test-all",
+            "type": "process",
+            "command": "D:/mingw64/bin/mingw32-make.exe",
+            "args": ["test"],
+            "options": {"cwd": "${workspaceFolder}"},
+            "problemMatcher": ["$gcc"],
+            "group": "test"
+        }
+    ],
+    "inputs": [
+        {"id": "module", "type": "promptString", "description": "模块名，例如 environment 或 seq_list", "default": "environment"}
+    ]
+}
