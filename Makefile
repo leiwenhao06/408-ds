@@ -1,7 +1,7 @@
 CC := gcc
 AR := ar
 CPPFLAGS := -Iinclude
-CFLAGS := -std=c11 -Wall -Wextra -Wpedantic -g3 -O0 -MMD -MP
+CFLAGS := -std=c11 -finput-charset=UTF-8 -fexec-charset=UTF-8 -Wall -Wextra -Wpedantic -g3 -O0 -MMD -MP
 LDFLAGS :=
 LDLIBS :=
 BUILD := build
@@ -15,7 +15,7 @@ define ensure_dir
 if not exist "$(subst /,\,$(1))" mkdir "$(subst /,\,$(1))"
 endef
 define run_program
-"$(subst /,\,$(1))"
+@chcp 65001 >NUL && "$(subst /,\,$(1))"
 endef
 else
 SHELL := /bin/sh

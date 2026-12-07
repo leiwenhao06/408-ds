@@ -14,6 +14,12 @@
 6. 打开 `examples/foundations/environment_demo.c`，在 `printf` 行设置断点，按 F5，选择环境检查程序。
 7. 查看 `status`，单步执行，再继续到正常退出。
 
+工作区提供 UTF-8 PowerShell 终端配置，新建的集成终端以及 VS Code 任务、调试终端会使用代码页 65001。旧终端不会自动切换：关闭后新建终端，或在旧终端执行 `chcp 65001`。
+
+`mingw32-make run MODULE=...` 和 Make 测试命令也会在启动程序前把当前控制台切换到 UTF-8，因此从代码页 936 的旧终端运行仍能显示中文。直接双击 `.exe` 或直接运行它时，需先在所在终端执行 `chcp 65001`。
+
+使用项目的 `build-all`、`run-module` 等任务；不要选择 C/C++ 扩展自动生成的“生成活动文件”任务，它只编译当前 `.c` 文件，无法链接本项目的多个源码文件。`Ctrl+Shift+B` 的默认任务应为 `build-all`。
+
 指定模块调试会先构建全部示例，然后启动所选模块。尚未实现的模块没有可执行文件，不能直接调试。
 
 换电脑时修改 `tasks.json`、`launch.json`、`c_cpp_properties.json` 与 `settings.json` 中的绝对路径。构建命令中的 GCC/ar 通过 PATH 查找，确保与调试器属于同一套工具链。
@@ -50,7 +56,7 @@ gdb --batch -x build/gdb-check.gdb build/examples/environment_demo.exe
 - `No demo/test for MODULE=...`：模块尚未实现或命名不符合约定。
 - 测试依赖断言，不使用 `-DNDEBUG`。
 
-默认编译选项为 `-std=c11 -Wall -Wextra -Wpedantic -g3 -O0`。目前没有开启该旧版 Windows 工具链可能不支持的内存消毒器。
+默认编译选项包含 `-std=c11 -finput-charset=UTF-8 -fexec-charset=UTF-8 -Wall -Wextra -Wpedantic -g3 -O0`，确保源文件和窄字符串输出都按 UTF-8 处理。目前没有开启该旧版 Windows 工具链可能不支持的内存消毒器。
 
 Windows 构建额外定义 `__USE_MINGW_ANSI_STDIO=1`，启用 MinGW 的标准格式化支持（包括打印 `size_t` 的 `%zu`）。IntelliSense 使用相同宏。
 

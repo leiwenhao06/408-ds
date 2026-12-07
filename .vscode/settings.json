@@ -7,6 +7,17 @@
     "editor.insertSpaces": true,
     "C_Cpp.default.compilerPath": "D:/mingw64/bin/gcc.exe",
     "C_Cpp.default.cStandard": "c11",
+    "terminal.integrated.profiles.windows": {
+        "PowerShell UTF-8 (408-ds)": {
+            "path": "powershell.exe",
+            "args": ["-NoExit", "-Command", "chcp 65001 > $null"]
+        }
+    },
+    "terminal.integrated.defaultProfile.windows": "PowerShell UTF-8 (408-ds)",
+    "terminal.integrated.automationProfile.windows": {
+        "path": "powershell.exe",
+        "args": ["-NoExit", "-Command", "chcp 65001 > $null"]
+    },
     "[makefile]": {"editor.insertSpaces": false},
     "files.exclude": {"**/*.o": true, "**/*.d": true},
     "search.exclude": {"build": true}
