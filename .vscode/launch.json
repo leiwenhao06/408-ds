@@ -2,7 +2,7 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "调试环境检查程序",
+            "name": "Debug environment demo",
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/build/examples/environment_demo.exe",
@@ -15,7 +15,7 @@
             "preLaunchTask": "build-all"
         },
         {
-            "name": "调试指定模块示例（先构建全部）",
+            "name": "Debug selected module demo (build all first)",
             "type": "cppdbg",
             "request": "launch",
             "program": "${workspaceFolder}/build/examples/${input:module}_demo.exe",
@@ -29,6 +29,6 @@
         }
     ],
     "inputs": [
-        {"id": "module", "type": "promptString", "description": "待调试的模块名", "default": "environment"}
+        {"id": "module", "type": "promptString", "description": "Module name to debug", "default": "environment"}
     ]
 }

@@ -1,8 +1,8 @@
-# 复习检查表
+# Review Checklist
 
-- [ ] 能准确区分逻辑结构、存储结构与算法
-- [ ] 能手工模拟每种结构的核心操作
-- [ ] 能说明算法前提、循环不变量与复杂度
-- [ ] 能独立处理空结构、越界、重复值和极端输入
-- [ ] 能在限定时间内手写并验证核心算法
-- [ ] 已对照考试当年正式大纲检查覆盖范围
+- [ ] Distinguish logical structures, physical storage, and algorithms.
+- [ ] Simulate the core operations of each structure by hand.
+- [ ] Explain preconditions, loop invariants, and complexity.
+- [ ] Handle empty structures, out-of-range indexes, duplicates, and extreme inputs.
+- [ ] Write and verify core algorithms within a time limit.
+- [ ] Compare coverage with the official syllabus for the exam year.

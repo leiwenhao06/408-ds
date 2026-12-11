@@ -9,7 +9,8 @@ _Static_assert(__STDC_VERSION__ >= 201112L, "C11 or later is required");
 int main(void)
 {
     int *values = malloc(3 * sizeof(*values));
-    if (values == NULL) {
+    if (values == NULL)
+    {
         fputs("FAIL: allocation failed\n", stderr);
         return EXIT_FAILURE;
     }

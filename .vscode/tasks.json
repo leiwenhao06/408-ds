@@ -84,7 +84,7 @@
         {
             "id": "module",
             "type": "promptString",
-            "description": "模块名，例如 environment 或 seq_list",
+            "description": "Module name, for example environment or seq_list",
             "default": "environment"
         }
     ]

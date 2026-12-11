@@ -2,7 +2,8 @@
 #define DS_COMMON_STATUS_H
 
 /* Operations return a status; retrieved values use output parameters. */
-typedef enum {
+typedef enum
+{
     DS_OK = 0,
     DS_ERR_INVALID_ARGUMENT,
     DS_ERR_RANGE,

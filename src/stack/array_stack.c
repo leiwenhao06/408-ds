@@ -2,7 +2,8 @@
 
 DsStatus array_stack_init(ArrayStack *stack)
 {
-    if (stack == NULL) {
+    if (stack == NULL)
+    {
         return DS_ERR_INVALID_ARGUMENT;
     }
 
@@ -12,18 +13,21 @@ DsStatus array_stack_init(ArrayStack *stack)
 
 void array_stack_clear(ArrayStack *stack)
 {
-    if (stack != NULL) {
+    if (stack != NULL)
+    {
         stack->size = 0;
     }
 }
 
 DsStatus array_stack_push(ArrayStack *stack, int value)
 {
-    if (stack == NULL) {
+    if (stack == NULL)
+    {
         return DS_ERR_INVALID_ARGUMENT;
     }
 
-    if (stack->size == ARRAY_STACK_CAPACITY) {
+    if (stack->size == ARRAY_STACK_CAPACITY)
+    {
         return DS_ERR_FULL;
     }
 
@@ -35,17 +39,20 @@ DsStatus array_stack_push(ArrayStack *stack, int value)
 
 DsStatus array_stack_pop(ArrayStack *stack, int *out_value)
 {
-    if (stack == NULL) {
+    if (stack == NULL)
+    {
         return DS_ERR_INVALID_ARGUMENT;
     }
 
-    if (stack->size == 0) {
+    if (stack->size == 0)
+    {
         return DS_ERR_EMPTY;
     }
 
     --stack->size;
 
-    if (out_value != NULL) {
+    if (out_value != NULL)
+    {
         *out_value = stack->data[stack->size];
     }
 
@@ -54,11 +61,13 @@ DsStatus array_stack_pop(ArrayStack *stack, int *out_value)
 
 DsStatus array_stack_peek(const ArrayStack *stack, int *out_value)
 {
-    if (stack == NULL || out_value == NULL) {
+    if (stack == NULL || out_value == NULL)
+    {
         return DS_ERR_INVALID_ARGUMENT;
     }
 
-    if (stack->size == 0) {
+    if (stack->size == 0)
+    {
         return DS_ERR_EMPTY;
     }
 

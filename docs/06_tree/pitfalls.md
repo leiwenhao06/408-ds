@@ -1,3 +1,3 @@
-# 易错点与调试记录
+# Pitfalls and Debugging Notes
 
-待学习时补充。可参考 [知识点模板](../templates/topic_template.md)。
+To be completed during study. See the [topic template](../templates/topic_template.md)。

@@ -1,8 +1,8 @@
 # 01_linear_list
 
-状态：待学习与补充。
+Status: pending study and documentation.
 
-- [理论](theory.md)
-- [算法分析](algorithms.md)
-- [易错点](pitfalls.md)
-- [题目索引](problems/README.md)
+- [Theory](theory.md)
+- [Algorithm Analysis](algorithms.md)
+- [Pitfalls](pitfalls.md)
+- [Problem Index](problems/README.md)

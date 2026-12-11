@@ -1,5 +1,5 @@
-# 资料来源
+# References
 
-记录教材版本、章节、页码、官方大纲和题目出处。尚未添加资料。
+Record textbook editions, chapters, pages, official syllabi, and problem sources. No references have been added yet.
 
-仅提交有权公开的内容；私人学习资料可保存在仓库之外。
+Commit only material that may be published. Keep private study materials outside the repository.

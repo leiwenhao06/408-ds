@@ -4,7 +4,8 @@
 
 DsStatus slist_init(SList *list)
 {
-    if (list == NULL) {
+    if (list == NULL)
+    {
         return DS_ERR_INVALID_ARGUMENT;
     }
 
@@ -17,14 +18,16 @@ DsStatus slist_init(SList *list)
 
 void slist_clear(SList *list)
 {
-    if (list == NULL) {
+    if (list == NULL)
+    {
         return;
     }
 
     SListNode *current = list->head.next;
 
-    while (current != NULL) {
-        /* 必须在释放当前结点之前保存后继。 */
+    while (current != NULL)
+    {
+        /* Save the next pointer before freeing the current node. */
         SListNode *next = current->next;
 
         free(current);
@@ -35,42 +38,46 @@ void slist_clear(SList *list)
     list->length = 0;
 }
 
-void slist_destory(SList *list)
+void slist_destroy(SList *list)
 {
     slist_clear(list);
 }
 
 DsStatus slist_insert(SList *list, size_t index, int value)
 {
-    if (list == NULL) {
+    if (list == NULL)
+    {
         return DS_ERR_INVALID_ARGUMENT;
     }
 
-    if (index > list->length) {
+    if (index > list->length)
+    {
         return DS_ERR_RANGE;
     }
 
     /*
-     * 从头结点出发，走 index 次，
-     * 到达待插入位置的前驱结点。
+     * Starting at the sentinel, advance index times to reach
+     * the predecessor of the insertion position.
      */
     SListNode *previous = &list->head;
 
-    for (size_t i = 0; i < index; ++i) {
+    for (size_t i = 0; i < index; ++i)
+    {
         previous = previous->next;
     }
 
     SListNode *node = malloc(sizeof(*node));
 
-    if (node == NULL) {
+    if (node == NULL)
+    {
         return DS_ERR_ALLOC;
     }
 
     node->data = value;
 
     /*
-     * 先让新结点接住原后继，
-     * 再让前驱指向新结点。
+     * Link the new node to the old successor first,
+     * then link the predecessor to the new node.
      */
     node->next = previous->next;
     previous->next = node;
@@ -82,27 +89,31 @@ DsStatus slist_insert(SList *list, size_t index, int value)
 
 DsStatus slist_erase(SList *list, size_t index, int *out_value)
 {
-    if (list == NULL) {
+    if (list == NULL)
+    {
         return DS_ERR_INVALID_ARGUMENT;
     }
 
-    if (index >= list->length) {
+    if (index >= list->length)
+    {
         return DS_ERR_RANGE;
     }
 
     SListNode *previous = &list->head;
 
-    for (size_t i = 0; i < index; ++i) {
+    for (size_t i = 0; i < index; ++i)
+    {
         previous = previous->next;
     }
 
     SListNode *removed = previous->next;
 
-    if (out_value != NULL) {
+    if (out_value != NULL)
+    {
         *out_value = removed->data;
     }
 
-    /* 先摘链，再释放，释放后不再访问 removed。 */
+    /* Unlink before freeing; do not access removed afterward. */
     previous->next = removed->next;
     free(removed);
 
@@ -111,19 +122,22 @@ DsStatus slist_erase(SList *list, size_t index, int *out_value)
     return DS_OK;
 }
 
-DsStatus slist_set(SList *list, size_t index,  int value)
+DsStatus slist_set(SList *list, size_t index, int value)
 {
-    if (list == NULL) {
+    if (list == NULL)
+    {
         return DS_ERR_INVALID_ARGUMENT;
     }
 
-    if (index >= list->length) {
+    if (index >= list->length)
+    {
         return DS_ERR_RANGE;
     }
 
     SListNode *current = list->head.next;
 
-    for (size_t i = 0; i < index; ++i) {
+    for (size_t i = 0; i < index; ++i)
+    {
         current = current->next;
     }
 
@@ -133,17 +147,20 @@ DsStatus slist_set(SList *list, size_t index,  int value)
 
 DsStatus slist_get(const SList *list, size_t index, int *out_value)
 {
-    if (list == NULL || out_value == NULL) {
+    if (list == NULL || out_value == NULL)
+    {
         return DS_ERR_INVALID_ARGUMENT;
     }
 
-    if (index >= list->length) {
+    if (index >= list->length)
+    {
         return DS_ERR_RANGE;
     }
 
     const SListNode *current = list->head.next;
 
-    for (size_t i = 0; i < index; ++i) {
+    for (size_t i = 0; i < index; ++i)
+    {
         current = current->next;
     }
 
@@ -154,15 +171,18 @@ DsStatus slist_get(const SList *list, size_t index, int *out_value)
 
 DsStatus slist_find(const SList *list, int value, size_t *out_index)
 {
-    if (list == NULL || out_index == NULL) {
+    if (list == NULL || out_index == NULL)
+    {
         return DS_ERR_INVALID_ARGUMENT;
     }
 
     const SListNode *current = list->head.next;
     size_t index = 0;
 
-    while (current != NULL) {
-        if (current->data == value) {
+    while (current != NULL)
+    {
+        if (current->data == value)
+        {
             *out_index = index;
             return DS_OK;
         }

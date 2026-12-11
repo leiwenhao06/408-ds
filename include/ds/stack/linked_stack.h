@@ -5,29 +5,31 @@
 
 #include "ds/common/status.h"
 
-typedef struct LinkedStackNode {
+typedef struct LinkedStackNode
+{
     int data;
     struct LinkedStackNode *next;
 } LinkedStackNode;
 
-typedef struct {
+typedef struct
+{
     LinkedStackNode *top;
     size_t size;
 } LinkedStack;
 
-/* 仅用于尚未初始化或已销毁的对象。 */
+/* Initialize an unused or previously destroyed stack. */
 DsStatus linked_stack_init(LinkedStack *stack);
 
-/* 释放所有结点：清空后仍可继续使用。 */
+/* Free all nodes; the stack remains ready for reuse. */
 void linked_stack_clear(LinkedStack *stack);
 void linked_stack_destroy(LinkedStack *stack);
 
 DsStatus linked_stack_push(LinkedStack *stack, int value);
 
-/* out_value 可以为 NULL，表示丢弃弹出的值。 */
+/* out_value may be NULL to discard the popped value. */
 DsStatus linked_stack_pop(LinkedStack *stack, int *out_value);
 
-/* 只读取栈顶，不出栈：out_value 不可为 NULL。 */
+/* Read the top without popping; out_value must not be NULL. */
 DsStatus linked_stack_peek(const LinkedStack *stack, int *out_value);
 
 #endif

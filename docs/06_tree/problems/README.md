@@ -1,5 +1,5 @@
-# 题目索引
+# Problem Index
 
-尚未收录题目。每题注明来源、年份与题号，或标记自编。
+No problems recorded yet. Cite the source, year, and number for each problem, or mark it as original.
 
-使用 [题解模板](../../templates/problem_template.md)。
+Use the [problem template](../../templates/problem_template.md)。

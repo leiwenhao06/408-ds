@@ -1,11 +1,13 @@
-# 协作规则
+# Collaboration Rules
 
-- 本项目服务于学习者手敲、调试 C 语言数据结构与算法。
-- 默认解释理论、讨论接口并在回复中给出参考代码；只有明确要求编辑实现时才修改对应算法文件。
-- 基础设施、环境修复与用户明确授权的工程配置可以直接实施。
-- 不自行安装软件；若需新增工具，先说明原因和安装方案。
-- C11，仅使用标准库；模块函数带前缀，`src/` 不包含 `main()`。
-- 遵循 `CONTRIBUTING.md` 与 `docs/conventions.md`；维护相关文档和必要测试。
-- 不把题目来源不明的内容标作真题，不把尚未实现的模块标记为完成。
-- 提交前运行适合改动的构建和测试；不得提交 `build/` 或凭据。
-- 不强制推送或覆盖用户已有代码、提交历史。
+- This project helps the learner type and debug C data structures and algorithms by hand.
+- By default, explain theory, discuss interfaces, and provide reference code in chat. Edit algorithm files only when explicitly asked.
+- Infrastructure, environment repairs, and explicitly authorized project configuration may be implemented directly.
+- Do not install software. Explain the reason and installation plan if a new tool is needed.
+- Use C11 and the standard library only. Prefix module functions; do not put `main()` in `src/`.
+- Follow the Modern C Library Style defined in `docs/conventions.md` and `.clang-format`. Keep structure layouts public for learning unless the user requests an opaque API.
+- Use English for all repository content, including code comments, output strings, documentation, configuration labels, and future reference code.
+- Follow `CONTRIBUTING.md` and `docs/conventions.md`; maintain relevant documentation and meaningful tests.
+- Do not label a problem as an official exam question without a source, or mark an unimplemented module as complete.
+- Before committing, run checks appropriate to the change. Do not commit `build/` or credentials.
+- Do not force-push or overwrite the learner's code or commit history.

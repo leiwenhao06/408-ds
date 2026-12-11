@@ -1,21 +1,21 @@
-# 题目编号与标题
+# Problem Number and Title
 
-## 来源
+## Source
 
-注明年份、题号、页码或链接；自编题明确标注“自编”。
+Record the year, problem number, page, or link. Mark original problems as "Original".
 
-## 题目与约束
+## Statement and Constraints
 
-## 考查知识点
+## Topics Tested
 
-## 思路与手工推演
+## Approach and Worked Example
 
-## C 实现与文件位置
+## C Implementation and File Location
 
-## 正确性说明
+## Correctness
 
-## 时间与空间复杂度
+## Time and Space Complexity
 
-## 边界测试
+## Boundary Cases
 
-## 易错点与复盘
+## Pitfalls and Review Notes

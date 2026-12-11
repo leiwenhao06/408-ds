@@ -1,6 +1,6 @@
-# 复杂度汇总
+# Complexity Reference
 
-随已完成模块维护，不将尚未分析的结果直接填入。
+Update this table as modules are completed. Do not fill in algorithms that have not been analyzed.
 
-| 算法 | 输入规模 | 最好时间 | 平均时间 | 最坏时间 | 辅助空间 | 前提 |
+| Algorithm | Input size | Best time | Average time | Worst time | Auxiliary space | Preconditions |
 | --- | --- | --- | --- | --- | --- | --- |

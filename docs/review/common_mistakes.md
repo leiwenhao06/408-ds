@@ -1,3 +1,3 @@
-# 错题与调试记录
+# Mistake and Debugging Log
 
-记录：日期、模块、错误现象、最小复现、根因、修复与复习结论。
+Record the date, module, symptom, minimal reproduction, root cause, fix, and review takeaway.

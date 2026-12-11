@@ -5,38 +5,40 @@
 
 #include "ds/common/status.h"
 
-typedef struct SListNode {
-    int data;               // 数据域
-    struct SListNode *next; // 指针域
+typedef struct SListNode
+{
+    int data;               /* Stored value. */
+    struct SListNode *next; /* Next node. */
 } SListNode;
 
-typedef struct {
-    SListNode head; /* 头结点，data 不表示有效元素 */
+typedef struct
+{
+    SListNode head; /* Sentinel node; its data is not an element. */
     size_t length;
 } SList;
 
-/* 初始化：仅用于尚未初始化或已经销毁的对象。 */
+/* Initialize an unused or previously destroyed list. */
 DsStatus slist_init(SList *list);
 
-/* 清空全部有效结点，链表仍可继续使用。 */
+/* Free all data nodes; the list remains ready for reuse. */
 void slist_clear(SList *list);
 
-/* 销毁：释放全部有效结点，恢复为空表。 */
-void slist_destory(SList *list);
+/* Destroy the list by freeing all data nodes. */
+void slist_destroy(SList *list);
 
-/* 在 index 处插入，原来该位置及之后的元素后移。 */
+/* Insert before the existing element at index; appending is allowed. */
 DsStatus slist_insert(SList *list, size_t index, int value);
 
-/* 删除 index 处的元素：out_value 可为 NULL，表示不接收被删值。 */
+/* Erase at index; out_value may be NULL to discard the removed value. */
 DsStatus slist_erase(SList *list, size_t index, int *out_value);
 
-/* 修改 index 处的元素。 */
+/* Replace the element at index. */
 DsStatus slist_set(SList *list, size_t index, int value);
 
-/* 读取 index 处的元素：out_value 不可为 NULL。 */
+/* Read the element at index; out_value must not be NULL. */
 DsStatus slist_get(const SList *list, size_t index, int *out_value);
 
-/* 查找第一个等于 value 的元素：out_index 不可为 NULL。 */
+/* Find the first matching element; out_index must not be NULL. */
 DsStatus slist_find(const SList *list, int value, size_t *out_index);
 
 #endif

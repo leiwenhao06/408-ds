@@ -1,19 +1,19 @@
-# 知识点标题
+# Topic Title
 
-## 定义与前置知识
+## Definition and Prerequisites
 
-## 逻辑结构与存储结构
+## Logical and Physical Structures
 
-## 基本操作与接口约定
+## Basic Operations and Interface Conventions
 
-## 算法步骤与手工推演
+## Algorithm Steps and Worked Example
 
-## 正确性说明
+## Correctness
 
-## 时间与空间复杂度
+## Time and Space Complexity
 
-## 边界条件与易错点
+## Edge Cases and Pitfalls
 
-## 对应源码、示例与测试
+## Source, Example, and Test Files
 
-## 资料来源
+## References

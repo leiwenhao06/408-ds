@@ -1,16 +1,26 @@
-# 接口与内存约定
+# Modern C Library Style
 
-- 使用 C11，基础元素先用 `int`，避免提前引入泛型机制。
-- 文件与函数使用 `snake_case`；函数使用模块前缀，如 `seq_list_insert`。
-- 类型使用 `SeqList` 一类名称，常量与枚举成员使用大写。
-- 工程接口默认采用从 0 开始的下标；与教材从 1 开始的位置概念进行显式转换。
-- 数组长度、容量一般使用 `size_t`；逆序循环注意无符号数下溢。
-- 用 `DsStatus` 表示失败原因，通过输出参数返回数据，避免用 `-1` 等合法数据充当错误标记。
-- 查询接口尽量使用 `const`；明确空指针是否有效。
-- 分配与释放成对，注明数据由调用者还是容器拥有；失败时保证结构仍然有效。
-- 初始化和销毁行为写入接口注释；不要销毁未初始化对象。
-- `src/` 不包含 `main()`，基本操作不负责交互式输入。
-- 头文件使用包含保护，不定义可变全局对象。
-- 时间和空间复杂度说明输入规模、最好/平均/最坏情况以及递归栈是否计入。
+This project uses a small C11 library style adapted for learning data structures. Public structure layouts stay visible so the learner can inspect invariants and memory layout. The repository's `.clang-format` is the formatting authority.
 
-题目若指定不同结构或约定，以题目为准，并在题解中说明与工程接口的区别。
+## Naming and Formatting
+
+- Use four spaces, Allman braces, `Type *pointer`, a 100-column target, and one declaration per line where practical.
+- Use `snake_case` for files and functions, `PascalCase` for types, and uppercase names for macros and enum constants.
+- Prefix every public function with its module name. Keep implementation-only helpers `static`.
+- Put standard-library includes before project headers in demos; implementation files include their own header first.
+- Use English for comments, output strings, documentation, and configuration labels.
+
+## Interfaces and Ownership
+
+- Use C11. Start with `int` elements in basic modules to keep the data structures easy to study.
+- Use zero-based indexes in project interfaces. Explain any conversion from a textbook's one-based positions.
+- Use `size_t` for lengths and capacities; avoid unsigned underflow in reverse loops.
+- Return `DsStatus` for failures and use output parameters for data. Do not reserve a valid element value such as `-1` as an error marker.
+- Use `const` where possible for read-only operations and document whether null pointers are allowed.
+- Pair allocation with deallocation. State whether the caller or container owns data, and keep structures valid after failures.
+- Document initialization and destruction behavior; do not destroy an uninitialized object.
+- Do not put `main()` in `src/`. Basic operations should not perform interactive input.
+- Use include guards in headers and avoid defining mutable global objects there.
+- State input size, best/average/worst cases, and whether recursion stack is included when discussing complexity.
+
+When a problem requires different conventions, follow the problem and explain the difference from the project interface.

@@ -4,7 +4,8 @@
 
 DsStatus linked_stack_init(LinkedStack *stack)
 {
-    if (stack == NULL) {
+    if (stack == NULL)
+    {
         return DS_ERR_INVALID_ARGUMENT;
     }
 
@@ -15,13 +16,15 @@ DsStatus linked_stack_init(LinkedStack *stack)
 
 void linked_stack_clear(LinkedStack *stack)
 {
-    if (stack == NULL) {
+    if (stack == NULL)
+    {
         return;
     }
 
     LinkedStackNode *current = stack->top;
 
-    while (current != NULL) {
+    while (current != NULL)
+    {
         LinkedStackNode *next = current->next;
         free(current);
         current = next;
@@ -38,13 +41,15 @@ void linked_stack_destroy(LinkedStack *stack)
 
 DsStatus linked_stack_push(LinkedStack *stack, int value)
 {
-    if (stack == NULL) {
+    if (stack == NULL)
+    {
         return DS_ERR_INVALID_ARGUMENT;
     }
 
     LinkedStackNode *node = malloc(sizeof(*node));
 
-    if (node == NULL) {
+    if (node == NULL)
+    {
         return DS_ERR_ALLOC;
     }
 
@@ -58,17 +63,20 @@ DsStatus linked_stack_push(LinkedStack *stack, int value)
 
 DsStatus linked_stack_pop(LinkedStack *stack, int *out_value)
 {
-    if (stack == NULL) {
+    if (stack == NULL)
+    {
         return DS_ERR_INVALID_ARGUMENT;
     }
 
-    if (stack->top == NULL) {
+    if (stack->top == NULL)
+    {
         return DS_ERR_EMPTY;
     }
 
     LinkedStackNode *removed = stack->top;
 
-    if (out_value != NULL) {
+    if (out_value != NULL)
+    {
         *out_value = removed->data;
     }
 
@@ -81,11 +89,13 @@ DsStatus linked_stack_pop(LinkedStack *stack, int *out_value)
 
 DsStatus linked_stack_peek(const LinkedStack *stack, int *out_value)
 {
-    if (stack == NULL || out_value == NULL) {
+    if (stack == NULL || out_value == NULL)
+    {
         return DS_ERR_INVALID_ARGUMENT;
     }
 
-    if (stack->top == NULL) {
+    if (stack->top == NULL)
+    {
         return DS_ERR_EMPTY;
     }
 

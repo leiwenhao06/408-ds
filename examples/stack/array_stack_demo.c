@@ -8,33 +8,40 @@ int main(void)
     ArrayStack stack;
     int value = 0;
 
-    if (array_stack_init(&stack) != DS_OK) {
+    if (array_stack_init(&stack) != DS_OK)
+    {
         return EXIT_FAILURE;
     }
 
-    for (int i = 1; i <= 3; ++i) {
-        if (array_stack_push(&stack, i*10) != DS_OK) {
-            fputs("Push failed.\n",stderr);
+    for (int i = 1; i <= 3; ++i)
+    {
+        if (array_stack_push(&stack, i * 10) != DS_OK)
+        {
+            fputs("Push failed.\n", stderr);
             return EXIT_FAILURE;
         }
     }
 
-    /* 当前从栈底到栈顶依次为 10、 20、 30。 */
+    /* From bottom to top, the stack now contains 10, 20, 30. */
     printf("size: %zu\n", stack.size);
 
-    if (array_stack_peek(&stack, &value) != DS_OK) {
+    if (array_stack_peek(&stack, &value) != DS_OK)
+    {
         return EXIT_FAILURE;
     }
     printf("top: %d\n", value);
 
-    while (stack.size > 0) {
-        if (array_stack_pop(&stack, &value) != DS_OK) {
+    while (stack.size > 0)
+    {
+        if (array_stack_pop(&stack, &value) != DS_OK)
+        {
             return EXIT_FAILURE;
         }
         printf("pop: %d\n", value);
     }
 
-    if (array_stack_pop(&stack, &value) == DS_ERR_EMPTY) {
+    if (array_stack_pop(&stack, &value) == DS_ERR_EMPTY)
+    {
         puts("stack is empty");
     }
 
