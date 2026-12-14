@@ -1,9 +1,9 @@
 # Roadmap and Implementation Checklist
 
-Suggested order: C fundamentals and complexity, linear lists, stacks and queues, arrays and strings, trees, graphs, searching, and sorting.
+Suggested order: C++ fundamentals and complexity, linear lists, stacks and queues, arrays and strings, trees, graphs, searching, and sorting.
 
 - [x] Project layout, build and debug configuration, and environment demo
-- [ ] C pointers, recursion, structures, dynamic memory, and asymptotic complexity
+- [ ] C++ references, pointers, recursion, structures, dynamic memory, and asymptotic complexity
 - [ ] Linear lists: `seq_list`, `singly_linked_list`, `doubly_linked_list`, `circular_list`, `static_linked_list`
 - [ ] Stacks: `array_stack`, `linked_stack`, `shared_stack`; bracket matching and expression evaluation
 - [ ] Queues: `circular_queue`, `linked_queue`, `deque`
@@ -19,4 +19,4 @@ Suggested order: C fundamentals and complexity, linear lists, stacks and queues,
 
 A module is complete when the learner understands it, types the interface and implementation, runs the demo, covers meaningful edge cases, explains complexity and pitfalls, and reproduces it independently.
 
-Existing linear-list and stack source files are not marked complete because their module tests and chapter notes are still pending. Planned names do not imply that files already exist. Create `.h` and `.c` files as needed, and use the official syllabus for the exam year to confirm scope.
+Nine list, stack, and queue classes have implementations, demos, and automated tests. Chapter notes and independent learner practice are still pending, so full topic completion remains unchecked. Planned names do not imply that files already exist. Create `.hpp` and `.cpp` files as needed, and use the official syllabus for the exam year to confirm scope.

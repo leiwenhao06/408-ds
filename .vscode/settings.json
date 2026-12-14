@@ -5,8 +5,8 @@
     "files.trimTrailingWhitespace": true,
     "editor.tabSize": 4,
     "editor.insertSpaces": true,
-    "C_Cpp.default.compilerPath": "D:/mingw64/bin/gcc.exe",
-    "C_Cpp.default.cStandard": "c11",
+    "C_Cpp.default.compilerPath": "D:/mingw64/bin/g++.exe",
+    "C_Cpp.default.cppStandard": "c++17",
     "terminal.integrated.profiles.windows": {
         "PowerShell UTF-8 (408-ds)": {
             "path": "powershell.exe",

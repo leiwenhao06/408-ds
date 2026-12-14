@@ -9,3 +9,6 @@ Makefile text eol=lf
 *.png binary
 *.jpg binary
 *.pdf binary
+
+*.cpp text eol=lf
+*.hpp text eol=lf
